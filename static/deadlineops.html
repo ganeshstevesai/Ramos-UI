@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="hub-panel-cursor">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Litigation Deadline Agent — DeadlineOps</title>
+    <link
+      rel="icon"
+      type="image/webp"
+      href="https://www.ramoslaw.com/wp-content/uploads/2024/02/ramos-law-injury-intelligence-cross.webp"
+    />
+    <link rel="stylesheet" href="/static/css/common-theme.css" />
+    <style>
+      .deadline-shell {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px;
+        text-align: center;
+      }
+      .deadline-shell h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 600;
+        color: var(--gold);
+        margin-bottom: 16px;
+      }
+      .deadline-shell p {
+        max-width: 520px;
+        color: var(--text-dim);
+        font-size: 0.92rem;
+        line-height: 1.75;
+        margin-bottom: 28px;
+      }
+      .deadline-shell .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="video-background" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+
+    <div class="deadline-shell">
+      <h1>Litigation Deadline Agent</h1>
+      <p>
+        Deadline calculation and case APIs are available under this service prefix.
+        Use the main hub to open other tools, or integrate via the DeadlineOps endpoints.
+      </p>
+      <div class="actions">
+        <a class="admin-btn" href="/"><span>Back to hub</span></a>
+      </div>
+    </div>
+
+    <script defer src="/static/js/common-cursor.js"></script>
+  </body>
+</html>

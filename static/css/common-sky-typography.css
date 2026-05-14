@@ -1,4 +1,8 @@
 /**
+ * @deprecated Use /static/css/common-theme.css for the unified Zane & West hub (gold) design system.
+ * This file remains for any external references; new pages should not link it.
+ */
+/**
  * Common typography + sky / white palette.
  * Mirrors font families and sizing from static/index.html (≈ lines 9–311); colours only differ.
  *

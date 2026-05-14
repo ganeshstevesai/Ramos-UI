@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="hub-panel-cursor">
 
 <head>
     <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/common-theme.css" />
 
     <style>
         * {
@@ -22,8 +22,8 @@
         body,
         html {
             font-family: "Montserrat", sans-serif;
-            background-color: #111;
-            color: #4dd2ff;
+            background-color: var(--bg);
+            color: var(--text);
             height: 100vh;
             overflow: hidden;
         }
@@ -59,12 +59,12 @@
         .app-header {
             background: rgba(17, 17, 17, 0.98);
             backdrop-filter: blur(20px);
-            border-bottom: 2px solid rgba(77, 210, 255, 0.2);
+            border-bottom: 2px solid rgba(201, 168, 76, 0.2);
             padding: 20px 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 4px 20px rgba(77, 210, 255, 0.15);
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.15);
             position: relative;
             z-index: 50;
         }
@@ -78,20 +78,20 @@
         .logo {
             height: 56px;
             width: auto;
-            filter: drop-shadow(0 0 10px rgba(77, 210, 255, 0.3));
+            filter: drop-shadow(0 0 10px rgba(201, 168, 76, 0.3));
         }
 
         .header-title h1 {
             font-size: 24px;
             font-weight: 700;
-            color: #4dd2ff;
+            color: var(--gold);
             letter-spacing: 1px;
-            text-shadow: 0 0 20px rgba(77, 210, 255, 0.4);
+            text-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
         }
 
         .header-title p {
             font-size: 13px;
-            color: #999;
+            color: var(--text-dim);
             margin-top: 4px;
         }
 
@@ -111,12 +111,12 @@
         }
 
         #active-users-popover::-webkit-scrollbar-thumb {
-            background: rgba(77, 210, 255, 0.4);
+            background: rgba(201, 168, 76, 0.4);
             border-radius: 4px;
         }
 
         #active-users-popover::-webkit-scrollbar-thumb:hover {
-            background: rgba(77, 210, 255, 0.6);
+            background: rgba(201, 168, 76, 0.6);
         }
 
         .ledger-table-container::-webkit-scrollbar,
@@ -133,14 +133,14 @@
 
         .ledger-table-container::-webkit-scrollbar-thumb,
         .view-container::-webkit-scrollbar-thumb {
-            background: rgba(77, 210, 255, 0.4);
+            background: rgba(201, 168, 76, 0.4);
             border-radius: 5px;
             border: 2px solid rgba(17, 17, 17, 0.9);
         }
 
         .ledger-table-container::-webkit-scrollbar-thumb:hover,
         .view-container::-webkit-scrollbar-thumb:hover {
-            background: rgba(77, 210, 255, 0.7);
+            background: rgba(201, 168, 76, 0.7);
         }
 
         .spinner {
@@ -204,7 +204,7 @@
         .login-page-content h1 {
             font-size: 2rem;
             font-weight: 700;
-            color: #4dd2ff;
+            color: var(--gold);
             margin: 0 0 1rem 0;
             letter-spacing: 2px;
         }
@@ -226,7 +226,7 @@
         .login-form-card h2 {
             font-size: 2.5rem;
             font-weight: 800;
-            color: #4dd2ff;
+            color: var(--gold);
             margin: 0 0 2rem 0;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -241,7 +241,7 @@
             display: block;
             font-size: 1rem;
             font-weight: 600;
-            color: #4dd2ff;
+            color: var(--gold);
             margin-bottom: 0.75rem;
         }
 
@@ -259,8 +259,8 @@
 
         .login-form-group input[type="email"]:focus {
             outline: none;
-            border-color: #4dd2ff;
-            box-shadow: 0 0 0 2px rgba(77, 210, 255, 0.1);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.1);
         }
 
         .login-form-group input[type="email"]::placeholder {
@@ -328,8 +328,8 @@
         }
 
         .login-btn:hover:not(:disabled) {
-            background-color: #4dd2ff;
-            box-shadow: 0 4px 12px rgba(77, 210, 255, 0.3);
+            background-color: var(--gold);
+            box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
         }
 
         .login-btn:disabled {
@@ -364,7 +364,7 @@
             top: 80px;
             left: 350px;
             background-color: rgb(26, 26, 26);
-            border: 1px solid rgba(77, 210, 255, 0.4);
+            border: 1px solid rgba(201, 168, 76, 0.4);
             border-radius: 8px;
             padding: 12px;
             min-width: auto;
@@ -397,7 +397,7 @@
         .glass-panel {
             background: rgba(26, 26, 26, 0.8);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(77, 210, 255, 0.2);
+            border: 1px solid rgba(201, 168, 76, 0.2);
             border-radius: 12px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
             flex-shrink: 0;
@@ -426,7 +426,7 @@
             letter-spacing: 1px;
             color: #888;
             background: rgba(0, 0, 0, 0.5);
-            border-bottom: 2px solid rgba(77, 210, 255, 0.25);
+            border-bottom: 2px solid rgba(201, 168, 76, 0.25);
             position: sticky;
             top: 0;
             z-index: 1;
@@ -444,7 +444,7 @@
         }
 
         .ledger-row:hover {
-            background: rgba(77, 210, 255, 0.06);
+            background: rgba(201, 168, 76, 0.06);
         }
 
         /* Responsive Utilities for Run Details */
@@ -598,19 +598,19 @@
         /* Review Section Styles */
         .item-card {
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(77, 210, 255, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.1);
             border-radius: 8px;
             padding: 16px;
             transition: all 0.3s;
         }
 
         .item-card:hover {
-            background: rgba(77, 210, 255, 0.05);
-            border-color: rgba(77, 210, 255, 0.3);
+            background: rgba(201, 168, 76, 0.05);
+            border-color: rgba(201, 168, 76, 0.3);
         }
 
         .evidence-line {
-            border-left: 2px solid rgba(77, 210, 255, 0.3);
+            border-left: 2px solid rgba(201, 168, 76, 0.3);
             padding-left: 12px;
             margin-top: 8px;
             font-style: italic;
@@ -700,7 +700,7 @@
                   padding: 4px 10px;
                   border-radius: 6px;
                   transition: all 0.3s;
-                  color: #4dd2ff;
+                  color: var(--gold);
                   font-size: 12px;
                   font-weight: 600;
                 " onclick="toggleActiveUsersPopover()" title="Active users on this tool">
@@ -722,7 +722,7 @@
                 <!-- MENU ICON -->
                 <button style="background: none; border: none; cursor: pointer; padding: 8px; position: relative;"
                     onclick="toggleUserMenu()" title="User menu">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4dd2ff" stroke-width="2"
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <line x1="4" y1="6" x2="20" y2="6"></line>
                         <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -770,8 +770,8 @@
             <div style="
           padding: 8px 0;
           margin-bottom: 8px;
-          border-bottom: 1px solid rgba(77, 210, 255, 0.3);
-          color: #4dd2ff;
+          border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+          color: var(--gold);
           font-size: 12px;
           font-weight: 600;
         ">Active Users</div>
@@ -787,13 +787,13 @@
                 <div class="glass-panel"
                     style="display: flex; flex-direction: column; overflow: hidden; margin-bottom: 24px;">
                     <div class="filter-bar"
-                        style="background: rgba(77, 210, 255, 0.05); border-bottom: 1px solid rgba(77, 210, 255, 0.1);">
+                        style="background: rgba(201, 168, 76, 0.05); border-bottom: 1px solid rgba(201, 168, 76, 0.1);">
                         <h3
-                            style="color: #4dd2ff; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
+                            style="color: var(--gold); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
                             MedCert History
                         </h3>
                         <button @click="openUploadModal()"
-                            style="margin-left: auto; background: rgba(77,210,255,0.15); color: #4dd2ff; border: 1px solid rgba(77, 210, 255, 0.4); padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.5px;">
+                            style="margin-left: auto; background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201, 168, 76, 0.4); padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.5px;">
                             UPLOAD ZIP
                         </button>
                     </div>
@@ -801,7 +801,7 @@
                         style="margin: 0; max-height: 300px; overflow-y: auto; overflow-x: auto;">
                         <div x-show="loadingRuns" style="padding: 40px; text-align: center;">
                             <span class="spinner" style="width: 24px; height: 24px; border-width: 3px;"></span>
-                            <p style="margin-top: 12px; color: #4dd2ff; font-size: 12px;">Fetching run history...</p>
+                            <p style="margin-top: 12px; color: var(--gold); font-size: 12px;">Fetching run history...</p>
                         </div>
 
                         <div x-show="!loadingRuns && runs.length === 0"
@@ -822,14 +822,14 @@
                             <tbody>
                                 <template x-for="(run, index) in runs" :key="run.id">
                                     <tr class="ledger-row" @click="selectRun(run.id)"
-                                        :style="currentRunId === run.id ? 'background: rgba(77, 210, 255, 0.12); border-left: 4px solid #4dd2ff;' : 'cursor: pointer;'">
+                                        :style="currentRunId === run.id ? 'background: rgba(201, 168, 76, 0.12); border-left: 4px solid var(--gold);' : 'cursor: pointer;'">
                                         <td style="font-size: 12px; color: #ccc; padding-left: 14px; font-weight: bold;"
                                             x-text="index + 1"></td>
                                         <td style="font-size: 12px; color: #ccc;" x-text="run.user_email"></td>
                                         <td style="font-size: 12px; color: #eee; font-weight: 500;">
                                             <div style="display: flex; align-items: center; gap: 8px;">
                                                 <span x-show="currentRunId === run.id"
-                                                    style="color: #4dd2ff; font-size: 10px;">â–¶</span>
+                                                    style="color: var(--gold); font-size: 10px;">â–¶</span>
                                                 <span x-text="run.zip_filename"></span>
                                             </div>
                                         </td>
@@ -845,9 +845,9 @@
                 <!-- Section 2: Run Details Area -->
                 <div class="glass-panel" style="display: flex; flex-direction: column; overflow: hidden;">
                     <div
-                        style="padding: 12px 16px; border-bottom: 1px solid rgba(77, 210, 255, 0.1); background: rgba(77, 210, 255, 0.05);">
+                        style="padding: 12px 16px; border-bottom: 1px solid rgba(201, 168, 76, 0.1); background: rgba(201, 168, 76, 0.05);">
                         <h3
-                            style="color: #4dd2ff; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
+                            style="color: var(--gold); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
                             Case Details
                         </h3>
                     </div>
@@ -859,17 +859,17 @@
 
                         <div x-show="currentRunId && loadingCaseDetails" style="text-align: center; padding: 60px 0;">
                             <span class="spinner" style="width: 32px; height: 32px;"></span>
-                            <p style="margin-top: 16px; color: #4dd2ff; font-size: 13px;">Analyzing Case Data...</p>
+                            <p style="margin-top: 16px; color: var(--gold); font-size: 13px;">Analyzing Case Data...</p>
                         </div> <!-- CASE CONTENT VIEW -->
                         <div x-show="currentRunId && !loadingCaseDetails && caseDetails" style="padding: 24px;"
                             class="case-details-inner">
 
                             <!-- 1. Case Header & Airman Info -->
                             <div class="glass-panel"
-                                style="padding: 24px; margin-bottom: 24px; background: rgba(77, 210, 255, 0.05);">
+                                style="padding: 24px; margin-bottom: 24px; background: rgba(201, 168, 76, 0.05);">
                                 <div class="responsive-header" style="margin-bottom: 20px;">
                                     <div>
-                                        <h2 style="color: #4dd2ff; font-size: 28px; font-weight: 800; letter-spacing: -0.5px;"
+                                        <h2 style="color: var(--gold); font-size: 28px; font-weight: 800; letter-spacing: -0.5px;"
                                             class="case-header-name" x-text="caseDetails.case_header.case_name"></h2>
                                         <div style="display: flex; gap: 12px; margin-top: 4px;"
                                             class="session-email-row">
@@ -889,33 +889,33 @@
                                 </div>
 
                                 <div class="responsive-grid-auto"
-                                    style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid rgba(77,210,255,0.1); padding-top: 20px; gap: 32px;">
+                                    style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid rgba(201,168,76,0.1); padding-top: 20px; gap: 32px;">
                                     <div>
                                         <h5
                                             style="color: #888; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">
                                             Airman Information</h5>
                                         <div style="display: flex; flex-direction: column; gap: 6px;">
                                             <p style="color: #eee; font-size: 13px;"><span
-                                                    style="color: #4dd2ff; font-weight: 600;">Case ID:</span> <span
+                                                    style="color: var(--gold); font-weight: 600;">Case ID:</span> <span
                                                     x-text="caseDetails.case_header.case_id || 'UNKNOWN'"></span></p>
                                             <p style="color: #eee; font-size: 13px;"><span
-                                                    style="color: #4dd2ff; font-weight: 600;">Case No:</span> <span
+                                                    style="color: var(--gold); font-weight: 600;">Case No:</span> <span
                                                     x-text="caseDetails.case_header.case_number || 'UNKNOWN'"></span>
                                             </p>
                                             <p style="color: #eee; font-size: 13px;"><span
-                                                    style="color: #4dd2ff; font-weight: 600;">Full Name:</span> <span
+                                                    style="color: var(--gold); font-weight: 600;">Full Name:</span> <span
                                                     x-text="caseDetails.case_header.airman_information.full_name || 'N/A'"></span>
                                             </p>
                                             <p style="color: #eee; font-size: 13px;"><span
-                                                    style="color: #4dd2ff; font-weight: 600;">PI:</span> <span
+                                                    style="color: var(--gold); font-weight: 600;">PI:</span> <span
                                                     x-text="caseDetails.case_header.airman_information.pi || 'N/A'"></span>
                                             </p>
                                             <p style="color: #eee; font-size: 13px;"><span
-                                                    style="color: #4dd2ff; font-weight: 600;">DOB:</span> <span
+                                                    style="color: var(--gold); font-weight: 600;">DOB:</span> <span
                                                     x-text="caseDetails.case_header.airman_information.dob || 'N/A'"></span>
                                             </p>
                                             <p style="color: #eee; font-size: 13px;"><span
-                                                    style="color: #4dd2ff; font-weight: 600;">App ID:</span> <span
+                                                    style="color: var(--gold); font-weight: 600;">App ID:</span> <span
                                                     x-text="caseDetails.case_header.airman_information.app_id || 'N/A'"></span>
                                             </p>
                                         </div>
@@ -928,11 +928,11 @@
                                             x-text="caseDetails.case_header.document_set_summary.notes"></p>
                                         <div
                                             style="margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 8px;">
-                                            <p style="color: #4dd2ff; font-size: 10px; font-weight: 700; margin-bottom: 6px;"
+                                            <p style="color: var(--gold); font-size: 10px; font-weight: 700; margin-bottom: 6px;"
                                                 x-text="'FILE NAMES (' + (caseDetails.case_header.document_set_summary.total_files || 0) + ' TOTAL)'">
                                             </p>
                                             <div
-                                                style="max-height: 120px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(77, 210, 255, 0.4) rgba(77, 210, 255, 0.1); padding-right: 8px;">
+                                                style="max-height: 120px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(201, 168, 76, 0.4) rgba(201, 168, 76, 0.1); padding-right: 8px;">
                                                 <template
                                                     x-for="fname in (caseDetails.case_header.document_set_summary.file_names || [])"
                                                     :key="fname">
@@ -951,7 +951,7 @@
                                         <h5
                                             style="color: #888; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">
                                             Recommended Addressee</h5>
-                                        <p style="color: #4dd2ff; font-size: 13px; font-weight: 700;"
+                                        <p style="color: var(--gold); font-size: 13px; font-weight: 700;"
                                             x-text="caseDetails.addressee_logic.recommended_addressee"></p>
                                         <div x-show="caseDetails.addressee_logic.attorney_review_required"
                                             style="margin-top: 8px; color: #e74c3c; font-size: 10px; font-weight: 800; display: flex; align-items: center; gap: 4px;">
@@ -968,7 +968,7 @@
                                 <!-- Addressee Basis -->
                                 <div class="glass-panel" style="padding: 16px;">
                                     <h4
-                                        style="color: #4dd2ff; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px;">
+                                        style="color: var(--gold); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px;">
                                         Addressee Decision Basis</h4>
                                     <template x-for="basis in (caseDetails.addressee_logic.basis || [])">
                                         <div>
@@ -976,12 +976,12 @@
                                                 x-text="basis.description"></p>
                                             <template x-for="cite in (basis.source_citations || [])">
                                                 <div
-                                                    style="margin-bottom: 8px; font-size: 10px; padding: 8px; background: rgba(0,0,0,0.3); border-left: 2px solid #4dd2ff;">
+                                                    style="margin-bottom: 8px; font-size: 10px; padding: 8px; background: rgba(0,0,0,0.3); border-left: 2px solid var(--gold);">
                                                     <p style="color: #ccc; font-style: italic; font-size: 10px; margin-bottom: 6px;"
                                                         x-text="'\"' + (cite.excerpt || ' No excerpt available') + ' \"'"></p>
                                                     <div style=" display: flex; justify-content: space-between;
                                                         align-items: center;">
-                                                        <span style="color: #4dd2ff; font-weight: 700; font-size: 9px;"
+                                                        <span style="color: var(--gold); font-weight: 700; font-size: 9px;"
                                                             x-text="cite.citation_label"></span>
                                                         <span style="color: #888; font-size: 9px;"
                                                             x-text="cite.source_document"></span>
@@ -1005,7 +1005,7 @@
                             <!-- Procedural Stage Basis -->
                             <div class="glass-panel" style="padding: 16px;">
                                 <h4
-                                    style="color: #4dd2ff; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px;">
+                                    style="color: var(--gold); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px;">
                                     Procedural Stage Basis</h4>
                                 <template x-for="basis in (caseDetails.procedural_stage.stage_basis || [])">
                                     <div>
@@ -1065,14 +1065,14 @@
                     <!-- 3. Document Inventory -->
                     <div style="margin-bottom: 32px;">
                         <h4
-                            style="color: #4dd2ff; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px;">
+                            style="color: var(--gold); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px;">
                             Document Inventory</h4>
                         <div class="responsive-grid-auto">
                             <template x-for="doc in (caseDetails.documents || [])">
                                 <div class="item-card" style="display: flex; flex-direction: column; gap: 8px;">
                                     <div style="display: flex; justify-content: space-between; align-items: start;">
                                         <span
-                                            style="color: #4dd2ff; font-size: 10px; font-weight: 800; background: rgba(77,210,255,0.1); padding: 2px 6px; border-radius: 4px;"
+                                            style="color: var(--gold); font-size: 10px; font-weight: 800; background: rgba(201,168,76,0.1); padding: 2px 6px; border-radius: 4px;"
                                             x-text="doc.document_id"></span>
                                         <span style="color: #aaa; font-size: 10px;" x-text="doc.document_type"></span>
                                     </div>
@@ -1087,7 +1087,7 @@
                                                 x-text="'\"' + (cite.excerpt || ' No excerpt available') + ' \"'"></p>
                                                     <div style=" display: flex; justify-content: space-between;
                                                 align-items: center;">
-                                                <span style="color: #4dd2ff; font-weight: 700; font-size: 8px;"
+                                                <span style="color: var(--gold); font-weight: 700; font-size: 8px;"
                                                     x-text="cite.citation_label"></span>
                                                 <span style="color: #666; font-size: 8px;"
                                                     x-text="cite.source_document"></span>
@@ -1111,16 +1111,16 @@
                 <!-- 4. Issue Matrix -->
                 <div style="margin-bottom: 32px;">
                     <h4
-                        style="color: #4dd2ff; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px;">
+                        style="color: var(--gold); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px;">
                         Issue Matrix by Condition</h4>
                     <div class="responsive-grid-auto"
                         style="grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));">
                         <template x-for="issue in (caseDetails.issue_stack || [])">
-                            <div class="item-card" style="position: relative; border-left: 4px solid #4dd2ff;">
+                            <div class="item-card" style="position: relative; border-left: 4px solid var(--gold);">
                                 <div
                                     style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
                                     <div style="display: flex; align-items: center; gap: 8px;">
-                                        <span style="color: #4dd2ff; font-weight: 800; font-size: 12px;"
+                                        <span style="color: var(--gold); font-weight: 800; font-size: 12px;"
                                             x-text="issue.issue_category"></span>
                                         <span style="color: #444;">|</span>
                                         <span style="color: #888; font-size: 10px;" x-text="issue.issue_subtype"></span>
@@ -1152,7 +1152,7 @@
                                     </template>
                                     <template x-for="id in (issue.evaluation_ids || [])">
                                         <span
-                                            style="font-size: 8px; color: #4dd2ff; background: rgba(77,210,255,0.1); padding: 1px 4px; border: 1px solid rgba(77, 210, 255, 0.2); border-radius: 3px;"
+                                            style="font-size: 8px; color: var(--gold); background: rgba(201,168,76,0.1); padding: 1px 4px; border: 1px solid rgba(201, 168, 76, 0.2); border-radius: 3px;"
                                             x-text="'Eval: ' + id"></span>
                                     </template>
                                 </div>
@@ -1160,17 +1160,17 @@
                                 <!-- Supporting Evidence (New Nested Structure) -->
                                 <div style="margin-top: 16px;">
                                     <p
-                                        style="color: #4dd2ff; font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px;">
+                                        style="color: var(--gold); font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px;">
                                         Supporting Evidence</p>
                                     <div style="display: flex; flex-direction: column; gap: 12px;">
                                         <template x-for="ev in (issue.supporting_evidence || [])">
                                             <div
-                                                style="padding: 10px; background: rgba(0,0,0,0.2); border-radius: 6px; border: 1px solid rgba(77, 210, 255, 0.05);">
+                                                style="padding: 10px; background: rgba(0,0,0,0.2); border-radius: 6px; border: 1px solid rgba(201, 168, 76, 0.05);">
                                                 <p style="color: #ccc; font-size: 11px; line-height: 1.5; margin-bottom: 8px;"
                                                     x-text="ev.description"></p>
                                                 <template x-for="cite in (ev.source_citations || [])">
                                                     <div
-                                                        style="margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(77,210,255,0.1);">
+                                                        style="margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(201,168,76,0.1);">
                                                         <p style="color: #aaa; font-style: italic; font-size: 10px; margin-bottom: 4px;"
                                                             x-text="'\"' + (cite.excerpt || ' No excerpt available')
                                                             + ' \"'"></p>
@@ -1179,7 +1179,7 @@
                                                             justify-content:space-between; align-items:center;
                                                             margin-top:4px;">
                                                             <span
-                                                                style="color: #4dd2ff; font-weight: 700; font-size: 9px;"
+                                                                style="color: var(--gold); font-weight: 700; font-size: 9px;"
                                                                 x-text="cite.citation_label"></span>
                                                             <span style="color: #666; font-size: 9px;"
                                                                 x-text="cite.source_document"></span>
@@ -1227,17 +1227,17 @@
     <!-- Taxonomy Section -->
     <div style="margin-bottom: 32px;" x-show="caseDetails.taxonomy">
         <h4
-            style="color: #4dd2ff; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px;">
+            style="color: var(--gold); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px;">
             Case Taxonomy Metadata</h4>
         <div class="responsive-grid-auto">
             <div class="glass-panel" style="padding: 16px;">
                 <p
-                    style="color: #888; font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px; border-bottom: 1px solid rgba(77,210,255,0.1); padding-bottom: 4px;">
+                    style="color: #888; font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px; border-bottom: 1px solid rgba(201,168,76,0.1); padding-bottom: 4px;">
                     Supported Issue Categories</p>
                 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
                     <template x-for="cat in (caseDetails.taxonomy.issue_categories_supported || [])">
                         <span
-                            style="font-size: 9px; padding: 2px 6px; background: rgba(77, 210, 255, 0.05); color: #4dd2ff; border: 1px solid rgba(77, 210, 255, 0.2); border-radius: 4px;"
+                            style="font-size: 9px; padding: 2px 6px; background: rgba(201, 168, 76, 0.05); color: var(--gold); border: 1px solid rgba(201, 168, 76, 0.2); border-radius: 4px;"
                             x-text="cat"></span>
                     </template>
                 </div>
@@ -1278,12 +1278,12 @@
                 <!-- Checklists -->
                 <div class="glass-panel" style="padding: 20px;">
                     <h4
-                        style="color: #4dd2ff; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px;">
+                        style="color: var(--gold); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px;">
                         Guideline Checklists</h4>
                     <div style="display: flex; flex-direction: column; gap: 16px;">
                         <template x-for="list in (caseDetails.guideline_checklists || [])">
                             <div>
-                                <p style="color: #4dd2ff; font-size: 10px; font-weight: 700; margin-bottom: 8px; border-bottom: 1px solid rgba(77, 210, 255, 0.2) ; padding-bottom: 4px;"
+                                <p style="color: var(--gold); font-size: 10px; font-weight: 700; margin-bottom: 8px; border-bottom: 1px solid rgba(201, 168, 76, 0.2) ; padding-bottom: 4px;"
                                     x-text="list.issue_subtype"></p>
                                 <template x-for="item in (list.items || [])">
                                     <div style="display: flex; gap: 10px; margin-bottom: 10px;">
@@ -1301,7 +1301,7 @@
                                                         x-text="'\"' + (cite.excerpt || ' No excerpt available') + ' \"'"></p>
                                                                                 <div style=" display: flex;
                                                         justify-content: space-between; align-items: center;">
-                                                        <span style="color: #4dd2ff; font-weight: 700; font-size: 8px;"
+                                                        <span style="color: var(--gold); font-weight: 700; font-size: 8px;"
                                                             x-text="cite.citation_label"></span>
                                                         <span style="color: #666; font-size: 8px;"
                                                             x-text="cite.source_document"></span>
@@ -1353,7 +1353,7 @@
     <!-- 6. Fact Model Grid -->
     <div class="glass-panel" style="padding: 20px;">
         <h4
-            style="color: #4dd2ff; font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px;">
+            style="color: var(--gold); font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px;">
             Clinical Fact Model</h4>
 
         <!-- Diagnoses -->
@@ -1363,7 +1363,7 @@
             <div class="responsive-grid-2" style="gap: 12px;">
                 <template x-for="diag in (caseDetails.fact_model.diagnoses || [])">
                     <div class="item-card" style="padding: 12px;">
-                        <p style="color: #4dd2ff; font-weight: 700; font-size: 13px; margin-bottom: 4px;"
+                        <p style="color: var(--gold); font-weight: 700; font-size: 13px; margin-bottom: 4px;"
                             x-text="diag.diagnosis_name"></p>
                         <p style="color: #ccc; font-size: 11px; margin-bottom: 10px;" x-text="diag.diagnosis_detail">
                         </p>
@@ -1375,7 +1375,7 @@
                                                                 <div
                                                                     style=" display: flex; justify-content:
                                     space-between; align-items: center;">
-                                    <span style="color: #4dd2ff; font-weight: 800;" x-text="cite.citation_label"></span>
+                                    <span style="color: var(--gold); font-weight: 800;" x-text="cite.citation_label"></span>
                                     <span style="color: #888;" x-text="cite.source_document"></span>
                             </div>
                     </div>
@@ -1409,7 +1409,7 @@
                                                                 <div
                                                                     style=" display: flex; justify-content:
                                 space-between; align-items: center;">
-                                <span style="color: #4dd2ff; font-weight: 800;" x-text="cite.citation_label"></span>
+                                <span style="color: var(--gold); font-weight: 800;" x-text="cite.citation_label"></span>
                                 <span style="color: #888;" x-text="cite.source_document"></span>
                         </div>
                 </div>
@@ -1439,7 +1439,7 @@
                                                                 <div
                                                                     style=" display: flex; justify-content:
                                 space-between; align-items: center;">
-                                <span style="color: #4dd2ff; font-weight: 800;" x-text="cite.citation_label"></span>
+                                <span style="color: var(--gold); font-weight: 800;" x-text="cite.citation_label"></span>
                                 <span style="color: #888;" x-text="cite.source_document"></span>
                         </div>
                 </div>
@@ -1467,7 +1467,7 @@
                                                                 <div
                                                                     style=" display: flex; justify-content:
                             space-between; align-items: center;">
-                            <span style="color: #4dd2ff; font-weight: 800;" x-text="cite.citation_label"></span>
+                            <span style="color: var(--gold); font-weight: 800;" x-text="cite.citation_label"></span>
                             <span style="color: #888;" x-text="cite.source_document"></span>
                     </div>
             </div>
@@ -1497,7 +1497,7 @@
                                                                 <div
                                                                     style=" display: flex; justify-content:
                                 space-between; align-items: center;">
-                                <span style="color: #4dd2ff; font-weight: 800;" x-text="cite.citation_label"></span>
+                                <span style="color: var(--gold); font-weight: 800;" x-text="cite.citation_label"></span>
                                 <span style="color: #888;" x-text="cite.source_document"></span>
                         </div>
                 </div>
@@ -1525,7 +1525,7 @@
                                                                 <div
                                                                     style=" display: flex; justify-content:
                             space-between; align-items: center;">
-                            <span style="color: #4dd2ff; font-weight: 800;" x-text="cite.citation_label"></span>
+                            <span style="color: var(--gold); font-weight: 800;" x-text="cite.citation_label"></span>
                             <span style="color: #888;" x-text="cite.source_document"></span>
                     </div>
             </div>
@@ -1546,12 +1546,12 @@
         <!-- 7. Relief Strategy Selector -->
         <div class="glass-panel" style="padding: 20px;">
             <h4
-                style="color: #4dd2ff; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px;">
+                style="color: var(--gold); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px;">
                 Strategy Selector</h4>
             <div style="display: flex; flex-direction: column; gap: 10px;">
                 <button class="item-card"
-                    style="width: 100%; text-align: left; background: rgba(77,210,255,0.1); border-color: #4dd2ff;">
-                    <p style="color: #4dd2ff; font-weight: 800; font-size: 12px;">Recourse:
+                    style="width: 100%; text-align: left; background: rgba(201,168,76,0.1); border-color: var(--gold);">
+                    <p style="color: var(--gold); font-weight: 800; font-size: 12px;">Recourse:
                         Special Issuance (SI)</p>
                     <p style="color: #aaa; font-size: 10px; margin-top: 4px;">Recommended
                         based on waiver requirements.</p>
@@ -1574,15 +1574,15 @@
         <!-- 8. Procedural Timeline -->
         <div class="glass-panel" style="padding: 20px;">
             <h4
-                style="color: #4dd2ff; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 24px;">
+                style="color: var(--gold); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 24px;">
                 Chronological Timeline</h4>
-            <div style="border-left: 2px solid rgba(77,210,255,0.1) ; padding-left: 20px; margin-left: 10px;">
+            <div style="border-left: 2px solid rgba(201,168,76,0.1) ; padding-left: 20px; margin-left: 10px;">
                 <template x-for="event in (caseDetails.timeline || [])">
                     <div style="position: relative; padding-bottom: 24px;">
                         <div
-                            style="position: absolute; left: -27px; top: 0; width: 12px; height: 12px; background: #111; border: 2px solid #4dd2ff ; border-radius: 50%; z-index: 1;">
+                            style="position: absolute; left: -27px; top: 0; width: 12px; height: 12px; background: #111; border: 2px solid var(--gold) ; border-radius: 50%; z-index: 1;">
                         </div>
-                        <p style="color: #4dd2ff; font-size: 11px; font-weight: 800; margin-bottom: 4px;"
+                        <p style="color: var(--gold); font-size: 11px; font-weight: 800; margin-bottom: 4px;"
                             x-text="event.date"></p>
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
                             <span class="badge"
@@ -1593,18 +1593,18 @@
                         <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px;">
                             <template x-for="id in (event.linked_issue_ids || [])">
                                 <span
-                                    style="font-size: 8px; color: #4dd2ff; background: rgba(77, 210, 255, 0.05); padding: 1px 4px; border: 1px solid rgba(77, 210, 255, 0.2); border-radius: 3px;"
+                                    style="font-size: 8px; color: var(--gold); background: rgba(201, 168, 76, 0.05); padding: 1px 4px; border: 1px solid rgba(201, 168, 76, 0.2); border-radius: 3px;"
                                     x-text="'Issue: ' + id"></span>
                             </template>
                         </div>
                         <template x-for="cite in (event.source_citations || [])">
                             <div
-                                style="margin-top: 8px; padding: 6px; background: rgba(0,0,0,0.2); border-radius: 4px; border-left: 2px solid #4dd2ff;">
+                                style="margin-top: 8px; padding: 6px; background: rgba(0,0,0,0.2); border-radius: 4px; border-left: 2px solid var(--gold);">
                                 <p style="color: #ccc; font-style: italic; font-size: 9px; margin-bottom: 4px;"
                                     x-text="'\"' + (cite.excerpt || ' No excerpt available') + ' \"'"></p>
                                                             <div style=" display: flex; justify-content: space-between;
                                     align-items: center;">
-                                    <span style="color: #4dd2ff; font-weight: 700; font-size: 8px;"
+                                    <span style="color: var(--gold); font-weight: 700; font-size: 8px;"
                                         x-text="cite.citation_label"></span>
                                     <span style="color: #666; font-size: 8px;" x-text="cite.source_document"></span>
                             </div>
@@ -1621,10 +1621,10 @@
 
     <!-- 9. Draft Preview & Sign-off -->
     <div class="glass-panel" style="padding: 20px; background: rgba(0,0,0,0.5);">
-        <h4 style="color: #4dd2ff; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px;">
+        <h4 style="color: var(--gold); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px;">
             Draft Preview Shell</h4>
         <div
-            style="font-family: serif; color: #888; font-size: 11px; line-height: 1.6; max-height: 300px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(77, 210, 255, 0.4) rgba(77, 210, 255, 0.1); padding-right: 12px; margin-bottom: 24px;">
+            style="font-family: serif; color: #888; font-size: 11px; line-height: 1.6; max-height: 300px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(201, 168, 76, 0.4) rgba(201, 168, 76, 0.1); padding-right: 12px; margin-bottom: 24px;">
             <template x-for="(content, section) in (caseDetails.draft_outline || {})" :key="section">
                 <div style="margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">
                     <p style="color: #ccc; font-weight: 800; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;"
@@ -1655,25 +1655,25 @@
                 <div class="glass-panel modal-content" style="padding: 32px; max-width: 500px;">
                     <div
                         style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-                        <h2 style="color: #4dd2ff; font-size: 20px; font-weight: 700;">Upload Zip Archive</h2>
+                        <h2 style="color: var(--gold); font-size: 20px; font-weight: 700;">Upload Zip Archive</h2>
                         <button @click="showUploadModal = false" class="text-gray-500 text-2xl">Ã—</button>
                     </div>
 
                     <form @submit.prevent="runUploadGeneration()" class="flex flex-col gap-6">
                         <div>
-                            <label class="block text-xs font-bold text-[#4dd2ff] mb-2 uppercase">Zip File
+                            <label class="block text-xs font-bold text-[var(--gold)] mb-2 uppercase">Zip File
                                 Archive</label>
                             <input type="file" @change="uploadArchiveFile = $event.target.files[0]" required
                                 accept=".zip" class="w-full bg-black border border-[#444] rounded p-2 text-white">
                         </div>
                         <div x-show="isUploadGenerating" class="text-center p-4">
                             <span class="spinner"></span>
-                            <p class="mt-2 text-[#4dd2ff]" x-text="uploadStepMessage"></p>
+                            <p class="mt-2 text-[var(--gold)]" x-text="uploadStepMessage"></p>
                             <p style="color: #666; font-size: 10px; margin-top: 4px;" x-text="uploadStepDetail"></p>
                         </div>
 
                         <button x-show="!isUploadGenerating" type="submit"
-                            class="login-btn w-full !bg-[#4dd2ff] !text-black !font-bold">UPLOAD ZIP</button>
+                            class="login-btn w-full !bg-[var(--gold)] !text-black !font-bold">UPLOAD ZIP</button>
                     </form>
                 </div>
             </div>
@@ -2119,13 +2119,13 @@
                             usersList.innerHTML = data.map(user => `
                   <div style="
                     padding: 10px 8px;
-                    border-bottom: 1px solid rgba(77, 210, 255, 0.2);
+                    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
                     gap: 16px;
                   ">
-                    <span style="color: #4dd2ff; font-weight: 500; flex: 1;">${user.email}</span>
+                    <span style="color: var(--gold); font-weight: 500; flex: 1;">${user.email}</span>
                     <span style="color: #aaa; font-size: 12px; white-space: nowrap; flex-shrink: 0;">${formatLastActive(user.last_active)}</span>
                   </div>
                 `).join("");
@@ -2176,6 +2176,7 @@
         });
 
     </script>
+  <script defer src="/static/js/common-cursor.js"></script>
 </body>
 
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="lx-sky">
+<html lang="en" class="hub-panel-cursor">
 
 <head>
   <meta charset="UTF-8" />
@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-  <link rel="stylesheet" href="/static/css/common-sky-typography.css" />
+  <link rel="stylesheet" href="/static/css/common-theme.css" />
 
   <style>
     * {
@@ -23,8 +23,8 @@
     body,
     html {
       font-family: var(--lx-font-body), "Montserrat", sans-serif;
-      background-color: #111;
-      color: var(--lx-text);
+      background-color: var(--bg);
+      color: var(--text);
       height: 100vh;
       overflow: hidden;
     }
@@ -4008,6 +4008,8 @@
       }
     });
   </script>
+
+  <script defer src="/static/js/common-cursor.js"></script>
 
 </body>
 

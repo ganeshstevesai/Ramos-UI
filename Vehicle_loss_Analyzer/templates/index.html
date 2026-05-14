@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="lx-sky">
+<html lang="en" class="hub-panel-cursor">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,7 +16,7 @@
       defer
       src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
     ></script>
-    <link rel="stylesheet" href="/static/css/common-sky-typography.css" />
+    <link rel="stylesheet" href="/static/css/common-theme.css" />
 
     <style>
       * {
@@ -28,8 +28,8 @@
       body,
       html {
         font-family: var(--lx-font-body), "Montserrat", sans-serif;
-        background-color: #111;
-        color: var(--lx-text);
+        background-color: var(--bg);
+        color: var(--text);
         margin: 0;
         padding: 0;
         box-sizing: border-box;
@@ -3199,5 +3199,6 @@ Repair/loss posture: **above average**. Collision and property damage losses for
       document.addEventListener("DOMContentLoaded", initializeFeatures);
       window.addEventListener("login-success", initializeFeatures);
     </script>
+  <script defer src="/static/js/common-cursor.js"></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="hub-panel-cursor">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,10 +16,7 @@
       defer
       src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
     ></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="/static/css/common-theme.css" />
 
   <style>
     * {
@@ -31,8 +28,8 @@
     body,
     html {
       font-family: "Montserrat", sans-serif;
-      background-color: #111;
-      color: #f1c40f;
+      background-color: var(--bg);
+      color: var(--text);
       height: 100vh;
       overflow: hidden;
     }
@@ -48,12 +45,12 @@
     .app-header {
       background: rgba(17, 17, 17, 0.98);
       backdrop-filter: blur(20px);
-      border-bottom: 2px solid rgba(241, 196, 15, 0.2);
+      border-bottom: 2px solid rgba(201, 168, 76, 0.2);
       padding: 20px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 20px rgba(241, 196, 15, 0.15);
+      box-shadow: 0 4px 20px rgba(201, 168, 76, 0.15);
       position: relative;
       z-index: 2000;
     }
@@ -67,15 +64,15 @@
     .logo {
       height: 56px;
       width: auto;
-      filter: drop-shadow(0 0 10px rgba(241, 196, 15, 0.3));
+      filter: drop-shadow(0 0 10px rgba(201, 168, 76, 0.3));
     }
 
     .header-title h1 {
       font-size: 24px;
       font-weight: 700;
-      color: #f1c40f;
+      color: var(--gold);
       letter-spacing: 1px;
-      text-shadow: 0 0 20px rgba(241, 196, 15, 0.4);
+      text-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
     }
 
     .header-title p {
@@ -91,9 +88,9 @@
     }
 
     .new-chat-btn {
-      background: rgba(241, 196, 15, 0.15);
-      color: #f1c40f;
-      border: 1px solid rgba(241, 196, 15, 0.4);
+      background: rgba(201, 168, 76, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(201, 168, 76, 0.4);
       padding: 10px 20px;
       border-radius: 8px;
       font-size: 14px;
@@ -105,10 +102,10 @@
     }
 
     .new-chat-btn:hover {
-      background: rgba(241, 196, 15, 0.25);
-      border-color: rgba(241, 196, 15, 0.6);
+      background: rgba(201, 168, 76, 0.25);
+      border-color: rgba(201, 168, 76, 0.6);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(241, 196, 15, 0.3);
+      box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
     }
 
     .chat-container {
@@ -141,12 +138,12 @@
     }
 
     .chat-messages::-webkit-scrollbar-thumb {
-      background: rgba(241, 196, 15, 0.4);
+      background: rgba(201, 168, 76, 0.4);
       border-radius: 4px;
     }
 
     .chat-messages::-webkit-scrollbar-thumb:hover {
-      background: rgba(241, 196, 15, 0.6);
+      background: rgba(201, 168, 76, 0.6);
     }
 
     .message-wrapper {
@@ -179,7 +176,7 @@
     }
 
     .message.user {
-      background: linear-gradient(135deg, #f1c40f 0%, #d4ac0d 100%);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
       color: #000;
       border-bottom-right-radius: 4px;
       font-weight: 500;
@@ -189,7 +186,7 @@
       background: rgba(17, 17, 17, 0.95);
       backdrop-filter: blur(10px);
       color: #e0e0e0;
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      border: 1px solid rgba(201, 168, 76, 0.2);
       border-bottom-left-radius: 4px;
       position: relative;
     }
@@ -211,8 +208,8 @@
       align-items: center;
       justify-content: center;
       background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(241, 196, 15, 0.15);
-      color: #f1c40f;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      color: var(--gold);
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s;
@@ -220,14 +217,14 @@
 
     .feedback-response {
       font-size: 12px;
-      color: #f1c40f;
+      color: var(--gold);
       margin-top: 6px;
       padding-left: 4px;
     }
 
     .feedback-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(241, 196, 15, 0.06);
+      box-shadow: 0 4px 8px rgba(201, 168, 76, 0.06);
     }
 
     .feedback-btn.disabled {
@@ -241,7 +238,7 @@
       margin-top: 16px;
       margin-bottom: 20px;
       padding-top: 14px;
-      border-top: 1px solid rgba(241, 196, 15, 0.15);
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
     }
 
     .references-label {
@@ -265,10 +262,10 @@
       align-items: center;
       gap: 7px;
       padding: 6px 12px;
-      background: rgba(241, 196, 15, 0.07);
-      border: 1px solid rgba(241, 196, 15, 0.25);
+      background: rgba(201, 168, 76, 0.07);
+      border: 1px solid rgba(201, 168, 76, 0.25);
       border-radius: 6px;
-      color: #f1c40f;
+      color: var(--gold);
       font-size: 12px;
       font-weight: 500;
       text-decoration: none;
@@ -278,10 +275,10 @@
     }
 
     .reference-chip:hover {
-      background: rgba(241, 196, 15, 0.16);
-      border-color: rgba(241, 196, 15, 0.5);
+      background: rgba(201, 168, 76, 0.16);
+      border-color: rgba(201, 168, 76, 0.5);
       transform: translateY(-1px);
-      box-shadow: 0 3px 10px rgba(241, 196, 15, 0.15);
+      box-shadow: 0 3px 10px rgba(201, 168, 76, 0.15);
     }
 
     .reference-chip svg {
@@ -305,20 +302,20 @@
       display: inline-block;
       width: 11px;
       height: 11px;
-      border: 2px solid rgba(241, 196, 15, 0.25);
-      border-top-color: #f1c40f;
+      border: 2px solid rgba(201, 168, 76, 0.25);
+      border-top-color: var(--gold);
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
       flex-shrink: 0;
     }
 
     .message.assistant h3 {
-      color: #f1c40f;
+      color: var(--gold);
       font-weight: 700;
       font-size: 17px;
       margin: 16px 0 10px 0;
       padding-bottom: 8px;
-      border-bottom: 2px solid rgba(241, 196, 15, 0.4);
+      border-bottom: 2px solid rgba(201, 168, 76, 0.4);
     }
 
     .message.assistant h3:first-child {
@@ -327,7 +324,7 @@
 
     .message.assistant hr {
       border: none;
-      border-top: 1px solid rgba(241, 196, 15, 0.3);
+      border-top: 1px solid rgba(201, 168, 76, 0.3);
       margin: 16px 0;
     }
 
@@ -344,14 +341,14 @@
 
     .message.assistant th,
     .message.assistant td {
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      border: 1px solid rgba(201, 168, 76, 0.2);
       padding: 12px 14px;
       text-align: left;
     }
 
     .message.assistant th {
-      background: rgba(241, 196, 15, 0.2);
-      color: #f1c40f;
+      background: rgba(201, 168, 76, 0.2);
+      color: var(--gold);
       font-weight: 700;
       text-transform: uppercase;
       font-size: 12px;
@@ -359,7 +356,7 @@
     }
 
     .message.assistant tbody tr:hover {
-      background: rgba(241, 196, 15, 0.05);
+      background: rgba(201, 168, 76, 0.05);
     }
 
     .message.assistant ul,
@@ -374,7 +371,7 @@
     }
 
     .message.assistant strong {
-      color: #f1c40f;
+      color: var(--gold);
       font-weight: 700;
     }
 
@@ -384,13 +381,13 @@
     }
 
     .message.assistant code {
-      background: rgba(241, 196, 15, 0.15);
+      background: rgba(201, 168, 76, 0.15);
       padding: 2px 6px;
       border-radius: 4px;
       font-family: "Courier New", monospace;
       font-size: 13px;
-      color: #f1c40f;
-      border: 1px solid rgba(241, 196, 15, 0.3);
+      color: var(--gold);
+      border: 1px solid rgba(201, 168, 76, 0.3);
     }
 
     .message.assistant.welcome .welcome-content {
@@ -405,7 +402,7 @@
     }
 
     .message.assistant.welcome .welcome-content::-webkit-scrollbar-thumb {
-      background: rgba(241, 196, 15, 0.25);
+      background: rgba(201, 168, 76, 0.25);
       border-radius: 4px;
     }
 
@@ -424,10 +421,10 @@
 
     .empty-state h2 {
       font-size: 28px;
-      color: #f1c40f;
+      color: var(--gold);
       margin-bottom: 16px;
       font-weight: 700;
-      text-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+      text-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
     }
 
     .empty-state p {
@@ -441,13 +438,13 @@
       align-items: center;
       gap: 10px;
       margin-top: 15px;
-      background: rgba(241, 196, 15, 0.1);
+      background: rgba(201, 168, 76, 0.1);
       padding: 11px 18px;
       border-radius: 10px;
-      border: 1px solid rgba(241, 196, 15, 0.3);
+      border: 1px solid rgba(201, 168, 76, 0.3);
       font-size: 14px;
-      color: #f1c40f;
-      box-shadow: 0 4px 12px rgba(241, 196, 15, 0.1);
+      color: var(--gold);
+      box-shadow: 0 4px 12px rgba(201, 168, 76, 0.1);
     }
 
     .typing-wrapper {
@@ -461,7 +458,7 @@
       backdrop-filter: blur(10px);
       border-radius: 16px;
       border-bottom-left-radius: 4px;
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      border: 1px solid rgba(201, 168, 76, 0.2);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
 
@@ -477,10 +474,10 @@
     .typing-dots span {
       width: 10px;
       height: 10px;
-      background: #f1c40f;
+      background: var(--gold);
       border-radius: 50%;
       animation: typing 1.4s infinite;
-      box-shadow: 0 0 8px rgba(241, 196, 15, 0.5);
+      box-shadow: 0 0 8px rgba(201, 168, 76, 0.5);
     }
 
     .typing-dots span:nth-child(2) {
@@ -509,9 +506,9 @@
     .input-container {
       background: rgba(17, 17, 17, 0.98);
       backdrop-filter: blur(20px);
-      border-top: 2px solid rgba(241, 196, 15, 0.2);
+      border-top: 2px solid rgba(201, 168, 76, 0.2);
       padding: 24px 32px;
-      box-shadow: 0 -4px 20px rgba(241, 196, 15, 0.1);
+      box-shadow: 0 -4px 20px rgba(201, 168, 76, 0.1);
     }
 
     .input-wrapper {
@@ -530,8 +527,8 @@
       padding: 8px 16px;
       border-radius: 12px;
       background: rgba(0, 0, 0, 0.6);
-      border: 2px solid rgba(241, 196, 15, 0.3);
-      color: #f1c40f;
+      border: 2px solid rgba(201, 168, 76, 0.3);
+      color: var(--gold);
       resize: none;
       font-family: "Montserrat", sans-serif;
       font-size: 15px;
@@ -541,9 +538,9 @@
 
     .input-wrapper textarea:focus {
       outline: none;
-      border-color: rgba(241, 196, 15, 0.6);
+      border-color: rgba(201, 168, 76, 0.6);
       background: rgba(0, 0, 0, 0.8);
-      box-shadow: 0 0 20px rgba(241, 196, 15, 0.2);
+      box-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
     }
 
     .input-wrapper textarea::placeholder {
@@ -551,7 +548,7 @@
     }
 
     .send-btn {
-      background: linear-gradient(135deg, #f1c40f 0%, #d4ac0d 100%);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
       color: #000;
       border: none;
       padding: 19px 25px;
@@ -560,15 +557,15 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.3s;
-      box-shadow: 0 4px 16px rgba(241, 196, 15, 0.4);
+      box-shadow: 0 4px 16px rgba(201, 168, 76, 0.4);
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
     .send-btn:hover {
       transform: translateY(-3px);
-      box-shadow: 0 6px 24px rgba(241, 196, 15, 0.6);
-      background: linear-gradient(135deg, #ffd93d 0%, #f1c40f 100%);
+      box-shadow: 0 6px 24px rgba(201, 168, 76, 0.6);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
     }
 
     .send-btn:active {
@@ -579,7 +576,7 @@
       opacity: 0.5;
       cursor: not-allowed;
       transform: none;
-      box-shadow: 0 4px 16px rgba(241, 196, 15, 0.2);
+      box-shadow: 0 4px 16px rgba(201, 168, 76, 0.2);
     }
 
     .spinner {
@@ -666,7 +663,7 @@
     .login-page-content h1 {
       font-size: 2rem;
       font-weight: 700;
-      color: #f1c40f;
+      color: var(--gold);
       margin: 0 0 1rem 0;
       letter-spacing: 2px;
     }
@@ -688,7 +685,7 @@
     .login-form-card h2 {
       font-size: 2.5rem;
       font-weight: 800;
-      color: #f1c40f;
+      color: var(--gold);
       margin: 0 0 2rem 0;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -703,7 +700,7 @@
       display: block;
       font-size: 1rem;
       font-weight: 600;
-      color: #f1c40f;
+      color: var(--gold);
       margin-bottom: 0.75rem;
     }
 
@@ -721,8 +718,8 @@
 
     .login-form-group input[type="email"]:focus {
       outline: none;
-      border-color: #f1c40f;
-      box-shadow: 0 0 0 2px rgba(241, 196, 15, 0.1);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.1);
     }
 
     .login-form-group input[type="email"]::placeholder {
@@ -779,7 +776,7 @@
       padding: 0.875rem;
       font-size: 1rem;
       font-weight: 700;
-      background-color: #d4ac0d;
+      background-color: var(--gold-light);
       color: #000;
       border: none;
       border-radius: 6px;
@@ -790,8 +787,8 @@
     }
 
     .login-btn:hover:not(:disabled) {
-      background-color: #f1c40f;
-      box-shadow: 0 4px 12px rgba(241, 196, 15, 0.3);
+      background-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
     }
 
     .login-btn:disabled {
@@ -812,7 +809,7 @@
       top: 80px;
       left: 350px;
       background-color: rgb(26, 26, 26);
-      border: 1px solid rgba(241, 196, 15, 0.4);
+      border: 1px solid rgba(201, 168, 76, 0.4);
       border-radius: 8px;
       padding: 12px;
       min-width: auto;
@@ -1017,8 +1014,8 @@
       align-items: center;
       gap: 6px;
       background-color: transparent;
-      color: #f1c40f;
-      border: 1.5px solid rgba(241, 196, 15, 0.6);
+      color: var(--gold);
+      border: 1.5px solid rgba(201, 168, 76, 0.6);
       padding: 10px 12px;
       border-radius: 6px;
       font-weight: 600;
@@ -1031,24 +1028,24 @@
     }
 
     .nafi-case-btn:hover {
-      background-color: rgba(241, 196, 15, 0.12);
-      border-color: #f1c40f;
+      background-color: rgba(201, 168, 76, 0.12);
+      border-color: var(--gold);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(241, 196, 15, 0.25);
+      box-shadow: 0 4px 12px rgba(201, 168, 76, 0.25);
     }
 
     /* NAFI response card */
     .nafi-response-card {
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      border: 1px solid rgba(201, 168, 76, 0.2);
       font-size: 14px;
       line-height: 1.6;
     }
 
     .nafi-response-card.nafi-more-info {
-      border-color: rgba(241, 196, 15, 0.5);
-      background: rgba(241, 196, 15, 0.06);
+      border-color: rgba(201, 168, 76, 0.5);
+      background: rgba(201, 168, 76, 0.06);
     }
 
     .nafi-response-card.nafi-likely {
@@ -1072,8 +1069,8 @@
     }
 
     .nafi-more-info .nafi-card-header {
-      background: rgba(241, 196, 15, 0.15);
-      color: #f1c40f;
+      background: rgba(201, 168, 76, 0.15);
+      color: var(--gold);
     }
 
     .nafi-likely .nafi-card-header {
@@ -1110,7 +1107,7 @@
     }
 
     .nafi-more-info .nafi-field-label {
-      color: #f1c40f;
+      color: var(--gold);
     }
 
     .nafi-likely .nafi-field-label {
@@ -1128,12 +1125,12 @@
     .nafi-questions-section {
       margin-top: 6px;
       padding-top: 12px;
-      border-top: 1px solid rgba(241, 196, 15, 0.2);
+      border-top: 1px solid rgba(201, 168, 76, 0.2);
     }
 
     .nafi-questions-title {
       font-weight: 700;
-      color: #f1c40f;
+      color: var(--gold);
       font-size: 13px;
       margin-bottom: 8px;
       text-transform: uppercase;
@@ -1143,8 +1140,8 @@
     .nafi-question-item {
       padding: 6px 12px;
       margin-bottom: 6px;
-      background: rgba(241, 196, 15, 0.08);
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      background: rgba(201, 168, 76, 0.08);
+      border: 1px solid rgba(201, 168, 76, 0.2);
       border-radius: 6px;
       color: #e0e0e0;
       font-size: 13px;
@@ -1154,8 +1151,8 @@
     .nafi-tutorial-card {
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(241, 196, 15, 0.25);
-      background: rgba(241, 196, 15, 0.05);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      background: rgba(201, 168, 76, 0.05);
       font-size: 14px;
       line-height: 1.6;
     }
@@ -1179,8 +1176,8 @@
       align-items: flex-start;
       gap: 10px;
       padding: 10px 12px;
-      background: rgba(241, 196, 15, 0.08);
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      background: rgba(201, 168, 76, 0.08);
+      border: 1px solid rgba(201, 168, 76, 0.2);
       border-radius: 8px;
       color: #e0e0e0;
       cursor: pointer;
@@ -1204,8 +1201,8 @@
     .nafi-tutorial-action-btn {
       width: 50%;
       padding: 12px 14px;
-      background-color: #f1c40f;
-      color: #111;
+      background-color: var(--gold);
+      color: var(--bg);
       border: none;
       border-radius: 10px;
       font-weight: 700;
@@ -1228,7 +1225,7 @@
 
     .nafi-tutorial-followup-label {
       font-weight: 700;
-      color: #f1c40f;
+      color: var(--gold);
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -1238,8 +1235,8 @@
     .nafi-tutorial-textarea {
       width: 100%;
       background: #000;
-      border: 1px solid rgba(241, 196, 15, 0.3);
-      color: #f1c40f;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      color: var(--gold);
       padding: 10px 12px;
       border-radius: 10px;
       font-family: inherit;
@@ -1254,8 +1251,8 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 15px;
-      background: rgba(241, 196, 15, 0.1);
-      border: 1px solid rgba(241, 196, 15, 0.2);
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.2);
       border-radius: 12px;
       margin-bottom: 20px;
       margin-top: 20px;
@@ -1264,7 +1261,7 @@
 
     .general-ai-header .header-msg {
       font-weight: 500;
-      color: #f1c40f;
+      color: var(--gold);
     }
 
     .general-ai-welcome {
@@ -1275,15 +1272,15 @@
       align-self: flex-start;
       margin-bottom: 12px;
       padding: 12px 14px;
-      border: 1px solid rgba(241, 196, 15, 0.25);
+      border: 1px solid rgba(201, 168, 76, 0.25);
       border-radius: 12px;
-      background: rgba(241, 196, 15, 0.08);
+      background: rgba(201, 168, 76, 0.08);
       color: #f5f5f5;
       line-height: 1.5;
       max-height: 5.2em;
       overflow-y: auto;
       scrollbar-width: thin;
-      scrollbar-color: #f1c40f73 #2c2c2c;
+      scrollbar-color: var(--gold)73 #2c2c2c;
       white-space: pre-wrap;
     }
 
@@ -1309,8 +1306,8 @@
       appearance: none;
       -webkit-appearance: none;
       background: rgba(0, 0, 0, 0.3);
-      border: 1.5px solid rgba(241, 196, 15, 0.4);
-      color: #f1c40f;
+      border: 1.5px solid rgba(201, 168, 76, 0.4);
+      color: var(--gold);
       padding: 10px 32px 10px 14px;
       font-size: 14px;
       border-radius: 8px;
@@ -1334,7 +1331,7 @@
       margin-bottom: 12px;
       padding: 12px;
       background: rgba(0, 0, 0, 0.4);
-      border: 1px dashed rgba(241, 196, 15, 0.3);
+      border: 1px dashed rgba(201, 168, 76, 0.3);
       border-radius: 12px;
     }
 
@@ -1346,11 +1343,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(241, 196, 15, 0.15);
-      border: 1px solid rgba(241, 196, 15, 0.3);
+      background: rgba(201, 168, 76, 0.15);
+      border: 1px solid rgba(201, 168, 76, 0.3);
       padding: 6px 12px;
       border-radius: 20px;
-      color: #f1c40f;
+      color: var(--gold);
       font-size: 12px;
       font-weight: 500;
     }
@@ -1364,7 +1361,7 @@
       height: 16px;
       border-radius: 50%;
       background: rgba(0, 0, 0, 0.3);
-      color: #f1c40f;
+      color: var(--gold);
       transition: all 0.2s;
     }
 
@@ -1375,9 +1372,9 @@
 
     /* Drag over state for input wrapper */
     .input-wrapper.drag-over {
-      border-color: #f1c40f;
-      background: rgba(241, 196, 15, 0.05);
-      box-shadow: 0 0 15px rgba(241, 196, 15, 0.2);
+      border-color: var(--gold);
+      background: rgba(201, 168, 76, 0.05);
+      box-shadow: 0 0 15px rgba(201, 168, 76, 0.2);
     }
 
     /* Modal Styles */
@@ -1394,7 +1391,7 @@
 
     .modal-content {
       background: #1a1a1a;
-      border: 1px solid rgba(241, 196, 15, 0.3);
+      border: 1px solid rgba(201, 168, 76, 0.3);
       border-radius: 16px;
       padding: 24px;
       width: 90%;
@@ -1416,7 +1413,7 @@
     }
 
     .modal-header {
-      color: #f1c40f;
+      color: var(--gold);
       font-size: 18px;
       font-weight: 700;
       margin-bottom: 20px;
@@ -1427,7 +1424,7 @@
       width: 100%;
       background: #000;
       border: 1px solid #444;
-      color: #f1c40f;
+      color: var(--gold);
       padding: 12px;
       border-radius: 8px;
       font-size: 16px;
@@ -1449,7 +1446,7 @@
     }
 
     .save-modal-btn {
-      background: #f1c40f;
+      background: var(--gold);
       color: #000;
       border: none;
     }
@@ -1461,9 +1458,9 @@
     }
 
     .upload-btn {
-      background: rgba(241, 196, 15, 0.1);
-      border: 1px solid rgba(241, 196, 15, 0.3);
-      color: #f1c40f;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      color: var(--gold);
       width: 60px;
       height: 60px;
       border-radius: 12px;
@@ -1476,7 +1473,7 @@
     }
 
     .upload-btn:hover {
-      background: rgba(241, 196, 15, 0.2);
+      background: rgba(201, 168, 76, 0.2);
       transform: translateY(-2px);
     }
 
@@ -1491,7 +1488,7 @@
 
     .nafi-question-num {
       font-weight: 700;
-      color: #f1c40f;
+      color: var(--gold);
       min-width: 20px;
     }
 
@@ -1501,9 +1498,9 @@
       border-radius: 4px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(241, 196, 15, 0.2);
-      color: #f1c40f;
-      border: 1px solid rgba(241, 196, 15, 0.4);
+      background: rgba(201, 168, 76, 0.2);
+      color: var(--gold);
+      border: 1px solid rgba(201, 168, 76, 0.4);
       vertical-align: middle;
       margin-left: 6px;
     }
@@ -1660,7 +1657,7 @@
                   padding: 4px 10px;
                   border-radius: 6px;
                   transition: all 0.3s;
-                  color: #f1c40f;
+                  color: var(--gold);
                   font-size: 12px;
                   font-weight: 600;
                 "
@@ -1685,7 +1682,7 @@
         <!-- LANGUAGE SELECTOR -->
         <select id="lang-selector" onchange="changeLanguage(this.value)" style="
               background-color: #222;
-              color: #f1c40f;
+              color: var(--gold);
               border: 1px solid #444;
               padding: 8px 12px;
               border-radius: 6px;
@@ -1702,8 +1699,8 @@
               display: none;
               align-items: center;
               gap: 6px;
-              background-color: #f1c40f;
-              color: #111;
+              background-color: var(--gold);
+              color: var(--bg);
               border: none;
               padding: 10px 12px;
               border-radius: 6px;
@@ -1724,8 +1721,8 @@
               display: none;
               align-items: center;
               gap: 6px;
-              background-color: #f1c40f;
-              color: #111;
+              background-color: var(--gold);
+              color: var(--bg);
               border: none;
               padding: 10px 12px;
               border-radius: 6px;
@@ -1745,8 +1742,8 @@
               display: none;
               align-items: center;
               gap: 6px;
-              background-color: #f1c40f;
-              color: #111;
+              background-color: var(--gold);
+              color: var(--bg);
               border: none;
               padding: 10px 12px;
               border-radius: 6px;
@@ -1767,8 +1764,8 @@
               display: flex;
               align-items: center;
               gap: 6px;
-              background-color: #f1c40f;
-              color: #111;
+              background-color: var(--gold);
+              color: var(--bg);
               border: none;
               padding: 10px 12px;
               border-radius: 6px;
@@ -1802,8 +1799,8 @@
               display: flex;
               align-items: center;
               gap: 6px;
-              background-color: #f1c40f;
-              color: #111;
+              background-color: var(--gold);
+              color: var(--bg);
               border: none;
               padding: 10px 12px;
               border-radius: 6px;
@@ -1846,7 +1843,7 @@
               height="24"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#f1c40f"
+              stroke="var(--gold)"
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -1981,8 +1978,8 @@ Good examples
       <div data-i18n="activeUsersLabel" style="
           padding: 8px 0;
           margin-bottom: 8px;
-          border-bottom: 1px solid rgba(241, 196, 15, 0.3);
-          color: #f1c40f;
+          border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+          color: var(--gold);
           font-size: 12px;
           font-weight: 600;
         ">Active Users</div>
@@ -3649,13 +3646,13 @@ Tip: If you are unsure about details, say that directly rather than guessing.`;
                   (user) => `
                   <div style="
                     padding: 10px 8px;
-                    border-bottom: 1px solid rgba(241, 196, 15, 0.2);
+                    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
                     gap: 16px;
                   ">
-                    <span style="color: #f1c40f; font-weight: 500; flex: 1;">${user.email}</span>
+                    <span style="color: var(--gold); font-weight: 500; flex: 1;">${user.email}</span>
                     <span style="color: #aaa; font-size: 12px; white-space: nowrap; flex-shrink: 0;">${formatLastActive(user.last_active)}</span>
                   </div>
                 `,
@@ -3710,5 +3707,6 @@ Tip: If you are unsure about details, say that directly rather than guessing.`;
       }
     });
   </script>
+  <script defer src="/static/js/common-cursor.js"></script>
 </body>
 </html>
